@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+  background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 100%);
+  height: 100vh;
+}
+
+/* التوسيط */
+.center {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 20;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart {
+  font-size: 100px;
+  color: #ff4d4d;
+  animation: beat 1s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.stageText {
+  font-size: 2.2em;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.reasonText {
+  font-size: 1.5em;
+  margin: 10px auto;
+  color: #fff;
+  min-height: 3em;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.buttons {
+  margin-top:30px;
+  display:none;
+  position: relative;
+  width: 100%;
+  height: 100px;
+}
+
+.heart-btn {
+  font-size: 20px;
+  cursor: pointer;
+  padding: 15px 30px;
+  border-radius: 50px;
+  border: none;
+  font-weight: bold;
+  position: absolute;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#yesBtn {
+  background-color: #ff4d4d;
+  color: white;
+  left: 30%;
+}
+
+#noBtn {
+  background-color: #666;
+  color: white;
+  left: 60%;
+}
+
+/* الهدايا */
+.gifts {
+  display:none;
+  position: fixed;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  text-align:center;
+  z-index:20;
+}
+
+.gift {
+  margin:20px;
+  cursor:pointer;
+  font-size:1.5em;
+  background: #ff758c;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+/* البطاقات الملونة مع نصوص طويلة */
+.card {
+  display:none;
+  position: fixed;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  background: #fff0f3;
+  padding:30px;
+  width:85%;
+  max-width:500px;
+  border-radius:20px;
+  border: 3px solid #ff758c;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  text-align:center;
+  z-index:30;
+}
+
+.card h2 {
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 1.1em;
+  color: #444;
+  line-height: 1.6;
+  font-weight: normal;
+}
+
+button.back-btn {
+  margin-top:20px;
+  padding:10px 20px;
+  background: #ff758c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* قلوب طائرة */
+.floatingHeart {
+  position: fixed;
+  top: -10%;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  z-index: 1;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="https://docs.google.com/uc?export=download&id=1VXWuhz7Pcn7sH5y3tz0AIifHbEX280K6" autoplay loop></audio>
+
+<div class="center stageText" id="stage1">Hi Handsome 💌</div>
+<div class="center" id="stage2" style="display:none;"><div class="heart">❤️</div></div>
+<div class="center stageText" id="stage3" style="display:none;">Will you be my Valentine? 🌹</div>
+<div class="center stageText" id="stage4" style="display:none;">Why you should say YES 💖</div>
+
+<div class="center stageText" id="stage5" style="display:none;">
+  <div id="reasonText" class="reasonText"></div>
+  <div class="buttons" id="buttons">
+    <button class="heart-btn" id="yesBtn" onclick="showGifts()">Yes ❤️</button>
+    <button class="heart-btn" id="noBtn" onmouseover="escape()">No 💔</button>
+  </div>
+</div>
+
+<div class="gifts" id="gifts">
+  <div class="gift" onclick="openGift(1)">🎁 Gift One 🌹</div>
+  <div class="gift" onclick="openGift(2)">🎁 Gift Two 🌹</div>
+  <div class="gift" onclick="openGift(3)">🎁 Gift Three 🌹</div>
+</div>
+
+<div class="card" id="gift1">
+  <h2>To My Forever Person... ❤️</h2>
+  <p>
+    I love you more than words could ever capture. Every single moment I spend by your side feels like a beautiful dream that I never want to wake up from. You are not just my partner; you are my safe haven, my peace, and the person who makes my heart beat faster and slower at the same time. Thank you for being you.
+  </p>
+  <button class="back-btn" onclick="backToGifts()">Back to Gifts</button>
+</div>
+
+<div class="card" id="gift2">
+  <h2>A Note of Gratitude... ❤️</h2>
+  <p>
+    I want you to know how much I truly appreciate everything you do for me—the big things and the tiny details. The way you look at me, the way you support my dreams, and the way you make me feel like the luckiest person in the world. Your presence in my life is the greatest gift I have ever received, and I promise to cherish you always.
+  </p>
+  <button class="back-btn" onclick="backToGifts()">Back to Gifts</button>
+</div>
+
+<div class="card" id="gift3">
+  <h2>My Promise to You... ❤️</h2>
+  <p>
+    You are my love, my deepest passion, and my best friend. No matter where life takes us or what challenges we might face, I want you to know that I will always be right here, holding your hand. My heart belongs to you entirely, today, tomorrow, and for all the Valentine's Days to come. You are my everything.
+  </p>
+  <button class="back-btn" onclick="backToGifts()">Back to Gifts</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const delay = 4000;
+setTimeout(()=>{stage1.style.display='none';stage2.style.display='flex';}, delay);
+setTimeout(()=>{stage2.style.display='none';stage3.style.display='flex';}, delay * 2);
+setTimeout(()=>{stage3.style.display='none';stage4.style.display='flex';}, delay * 3);
+setTimeout(()=>{stage4.style.display='none';stage5.style.display='flex';startReasons();}, delay * 4);
+
+const reasons=[
+  "Reason 1: I'm gonna send you pictures of my beautiful face every day 💖",
+  "Reason 2: I'm gonna send you voice notes with my cute voice 💌",
+  "Reason 3: I'm gonna support you no matter what 🌹"
+];
+
+function startReasons(){
+  let i=0;
+  function next(){
+    if(i>=reasons.length){
+        reasonText.innerText = "So... what do you say? 🥰";
+        buttons.style.display='block';
+        return;
+    }
+    reasonText.innerText=reasons[i++];
+    setTimeout(()=>{
+        if(i < reasons.length) {
+            reasonText.innerText=''; 
+            next();
+        } else { next(); }
+    }, 3500);
+  }
+  next();
+}
+
+// وظيفة هروب زر No
+function escape() {
+    const noBtn = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+function showGifts(){
+  confetti({particleCount:200, spread:100, origin:{y:0.6}});
+  stage5.style.display='none';
+  gifts.style.display='block';
+}
+
+function openGift(n){
+  gifts.style.display='none';
+  document.getElementById('gift'+n).style.display='block';
+}
+
+function backToGifts(){
+  ['gift1','gift2','gift3'].forEach(id=>document.getElementById(id).style.display='none');
+  gifts.style.display='block';
+}
+
+// إنشاء القلوب المتساقطة
+function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.className = 'floatingHeart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 5000);
+}
+setInterval(createFloatingHeart, 300);
+</script>
+
+</body>
+</html>
